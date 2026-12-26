@@ -68,3 +68,8 @@ def run_cpu(req: CpuRequest):
         return cpu.simulate(req.source)
     except ValueError as e:
         return {"error": str(e)}
+
+
+@app.api_route("/", methods=["GET", "HEAD"])
+def health():
+    return {"status": "ok"}
